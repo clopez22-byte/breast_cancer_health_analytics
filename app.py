@@ -297,34 +297,6 @@ elif page == "Cell-Nuclei Measurements":
     else:
         st.info("Select at least two variables to display a scatter plot.")
 
-# ---------- 5 Feature Importance ----------
-elif page == "Feature Importance":
-    hero("Feature Importance", "Examine which variables contribute most to a trained model's predictions.")
-    model_name = st.selectbox("Select model", list(models.keys()), index=1)
-    model = models[model_name]
-    st.caption("Permutation importance is calculated on the held-out test set. It measures the change in model score when a feature is shuffled.")
-    with st.spinner("Calculating permutation importance..."):
-        result = permutation_importance(model, X_test, y_test, n_repeats=8,
-                                        random_state=42, scoring="f1",
-                                        n_jobs=-1)
-    imp = pd.DataFrame({
-        "Feature": feature_names,
-        "Importance": result.importances_mean,
-        "Std": result.importances_std
-    }).sort_values("Importance", ascending=False)
-    top_n = st.slider("Number of variables to display", 5, 30, 15)
-    fig = px.bar(imp.head(top_n).sort_values("Importance"),
-                 x="Importance", y="Feature", orientation="h",
-                 error_x="Std", color="Importance",
-                 color_continuous_scale=["#ead8e8", "#8d5a91", "#48275f"])
-    fig.update_layout(height=max(430, top_n*28), coloraxis_showscale=False)
-    st.plotly_chart(fig, use_container_width=True)
-    st.dataframe(imp.head(top_n).reset_index(drop=True), use_container_width=True)
-    st.download_button("Download feature importance CSV",
-                       imp.to_csv(index=False).encode("utf-8"),
-                       "feature_importance.csv", "text/csv")
-    st.info("Feature importance is model-specific and does not show that a measurement causes a diagnosis.")
-
 # ---------- 6 Model Comparison ----------
 elif page == "Model Comparison":
     hero("Model Comparison", "Compare four machine learning algorithms using the same held-out test data.")
