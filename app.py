@@ -163,7 +163,6 @@ with st.sidebar:
             "Dataset Explorer",
             "Classification Analysis",
             "Cell-Nuclei Measurements",
-            "Feature Importance",
             "Model Comparison",
             "Classification Demonstration",
             "Analytical Interpretation",
